@@ -1,27 +1,40 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using NddcWebsiteLibrary.Data.Home;
-using NddcWebsiteLibrary.Model.Home;
+using NddcWebsiteLibrary.Data.Programs;
+using NddcWebsiteLibrary.Model.Programs;
 
 namespace NDDC_Website_2024.Pages.WhatWeDo
 {
     public class ProgramsModel : PageModel
     {
-		private readonly IHomeData homeDb;
-		public readonly string _containerUrl;
+        private readonly IProgramData programDb;
+        public readonly string _containerUrl;
 
-		public List<MyUpdateModel> ProgramImageSlide { get; set; }
-		public List<MyUpdateModel> ProgramUpdates { get; set; }
+        [BindProperty(SupportsGet = true)]
+        public string? Category { get; set; }
 
-		public ProgramsModel(IHomeData homeDb, IConfiguration config)
+        public List<MyProgramModel> Programs { get; set; } = new List<MyProgramModel>();
+        public IReadOnlyList<MyProgramCategory> Categories => MyProgramCategory.All;
+        public MyProgramCategory? SelectedCategory { get; set; }
+
+        public ProgramsModel(IProgramData programDb, IConfiguration config)
         {
-			this.homeDb = homeDb;
-			_containerUrl = config.GetConnectionString("AWSContainerUrl");
-		}
+            this.programDb = programDb;
+            _containerUrl = config.GetConnectionString("AWSContainerUrl") ?? string.Empty;
+        }
+
         public void OnGet()
         {
-			ProgramImageSlide = homeDb.DisplayUpdateSlidesForProgram();
-			ProgramUpdates = homeDb.GetUpdatesListForProgram();
-		}
+            SelectedCategory = MyProgramCategory.GetByCode(Category);
+            Programs = SelectedCategory is null
+                ? programDb.AllPrograms()
+                : programDb.GetProgramsByCategory(SelectedCategory.Code);
+
+            Programs = Programs
+                .OrderBy(programme => MyProgramCategory.GetByCode(programme.Category)?.Order ?? int.MaxValue)
+                .ThenBy(programme => programme.DisplayOrder)
+                .ThenBy(programme => programme.NID)
+                .ToList();
+        }
     }
 }

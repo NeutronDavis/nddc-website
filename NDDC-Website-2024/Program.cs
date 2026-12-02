@@ -9,6 +9,7 @@ using NddcWebsiteLibrary.Data.CloudStorage;
 using NddcWebsiteLibrary.Data.Home;
 using NddcWebsiteLibrary.Data.IReport;
 using NddcWebsiteLibrary.Data.Projects;
+using NddcWebsiteLibrary.Data.Programs;
 using NddcWebsiteLibrary.Databases;
 using NddcWebsiteLibrary.Model.IReport;
 using NddcWebsiteLibrary.Model.Validators;
@@ -46,6 +47,7 @@ builder.Services.AddHttpClient("PmisApi", client =>
 });
 builder.Services.AddTransient<IProjectsData, ApiProjects>();
 builder.Services.AddTransient<IHomeData, SqlHome>();
+builder.Services.AddTransient<IProgramData, SqlProgramData>();
 builder.Services.AddTransient<IReportData, SqlIReport>();
 builder.Services.AddTransient<ICloudStorage, AWSCloudStorage>();
 builder.Services.AddDbContext<NDDCWebsiteContext>(options =>

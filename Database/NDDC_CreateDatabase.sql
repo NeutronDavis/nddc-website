@@ -599,9 +599,36 @@ BEGIN
         [NDID]        INT           NULL,
         [CMID]        INT           NULL,
         [DateCreated] DATETIME      NULL,
-        [CreatedBy]   NVARCHAR(150) NULL
+        [CreatedBy]   NVARCHAR(150) NULL,
+        [Category]       NVARCHAR(50)  NULL,
+        [Location]       NVARCHAR(450) NULL,
+        [Objectives]     NVARCHAR(MAX) NULL,
+        [KeyOutcomes]    NVARCHAR(MAX) NULL,
+        [Beneficiaries]  NVARCHAR(MAX) NULL,
+        [AdditionalInfo] NVARCHAR(MAX) NULL,
+        [DisplayOrder]   INT           NULL
     );
     PRINT 'Table Programs created.';
+END
+GO
+
+-- ProgramImages  (gallery images for a programme)
+IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[ProgramImages]') AND type = 'U')
+BEGIN
+    CREATE TABLE [dbo].[ProgramImages] (
+        [Id]        INT            NOT NULL IDENTITY(1,1) CONSTRAINT [PK_ProgramImages] PRIMARY KEY,
+        [ProgramId] INT            NOT NULL,
+        [ImageUrl]  NVARCHAR(350)  NOT NULL,
+        [Caption]   NVARCHAR(250)  NULL,
+        [SortOrder] INT            NULL,
+        [AddedBy]   NVARCHAR(100)  NULL,
+        [DateAdded] DATETIME       NULL,
+        CONSTRAINT [FK_ProgramImages_Programs] FOREIGN KEY ([ProgramId])
+            REFERENCES [dbo].[Programs] ([NID]) ON DELETE CASCADE
+    );
+    CREATE NONCLUSTERED INDEX [IX_ProgramImages_ProgramId]
+        ON [dbo].[ProgramImages] ([ProgramId]);
+    PRINT 'Table ProgramImages created.';
 END
 GO
 

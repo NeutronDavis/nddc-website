@@ -25,5 +25,12 @@ namespace EFCore_Lib.Models
         public int? Cmid { get; set; }
         public DateTime? DateCreated { get; set; }
         public string? CreatedBy { get; set; }
+        public string? Category { get; set; }
+        public string? Location { get; set; }
+        public string? Objectives { get; set; }
+        public string? KeyOutcomes { get; set; }
+        public string? Beneficiaries { get; set; }
+        public string? AdditionalInfo { get; set; }
+        public int? DisplayOrder { get; set; }
     }
 }

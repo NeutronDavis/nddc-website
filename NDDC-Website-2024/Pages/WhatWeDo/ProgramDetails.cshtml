@@ -1,85 +1,277 @@
-﻿@page
+﻿@page "{id:int?}"
 @model NDDC_Website_2024.Pages.WhatWeDo.ProgramDetailsModel
+@using NDDC_Website_2024.Pages.WhatWeDo
+@using NddcWebsiteLibrary.Model.Programs
 @{
+    Layout = "_Layout";
+    var programme = Model.Program!;
+    var categoryName = Model.CategoryInfo?.Name ?? programme.Category;
 }
 
+<style>
+    .programme-gallery-item img {
+        transition: transform 0.4s ease;
+    }
+    .programme-gallery-item:hover img {
+        transform: scale(1.03);
+    }
+</style>
 
-<nav class="" style="--bs-breadcrumb-divider: '>';" @* style="top: 0px; right: 40px; position: absolute; " *@ aria-label="breadcrumb">
-	<ol class="breadcrumb bg-dark list-unstyled justify-content-end p-2 pe-5 border-bottom" style="--bs-bg-opacity: .1;">
-		<li class="breadcrumb-item">
-			<a style="font-size: smaller;color: #003b49;">What We Do</a>
-		</li>
-		<li class="breadcrumb-item" style="font-size: smaller;color: #003b49;">Program Details</li>
-	</ol><!-- list-unstyled -->
-</nav>
+<!-- Breadcrumb -->
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-8">
+    <nav class="flex flex-wrap items-center gap-2 text-label-sm font-label-sm text-on-surface-variant" aria-label="breadcrumb">
+        <a href="/WhatWeDo/Programs" class="hover:text-primary transition-colors">What We Do</a>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <a href="/WhatWeDo/Programs" class="hover:text-primary transition-colors">Impactful Programmes</a>
+        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+        <span class="text-primary font-semibold line-clamp-1">@programme.Subject</span>
+    </nav>
+</div>
 
-
-<section class="event-details-section">
-	<div class="container">
-		<div class="row">
-			<div class="col-lg-12">
-				<div class="event-details-inner-box">
-					<img src="assets/image/event/event-details-1.1.jpg" class="img-fluid" alt="Description Image">
-					<div class="event-details-meta">
-						@* <div class="event-details-meta-number">
-							<span>28</span>
-						</div><!-- event-details-meta-number --> *@
-						<div class="event-details-meta-date">
-							<span>Update Category </span>
-						</div><!-- event-details-meta-date -->
-					</div><!-- event-details-meta -->
-				</div><!-- event-details-inner-box -->
-			</div><!-- col-lg-12 -->
-			<div class="col-lg-8">
-				<div class="event-details-content-box">
-					<h4>Program Title</h4>
-					<p>
-						Program Description
-					</p>
-
-                    <img src="assets/image/event/event-2.jpg" class="img-fluid" alt="challenge img">
-					<h3>Community Challenges</h3>
-					<p>
-						Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type simen book.
-
-					</p>
-					
-					<img src="assets/image/event/event-2.jpg" class="img-fluid" alt="impact img">
-					<h3>Project Impact</h3>
-					<p>
-						Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type simen book.
-
-					</p>
-				</div><!-- event-details-content-box -->
-			</div><!--col-lg-8-->
-			<div class="col-lg-4">
-				<div class="sidebar">
-					<div class="sidebar-widget-event-meta-box">
-						<div class="sidebar-widget-event-meta-details">
-							<div class="sidebar-widget-event-box">
-								<h6>Program Type</h6>
-								<p>Roads and Bridges</p>
-                            </div><!-- sidebar-widget-event-box -->
-
-							<div class="sidebar-widget-event-box">
-                                <h6>Location:</h6>
-                                <p>8 Street, San Marcos, Port Harcourt, Nigeria</p>
-                            </div><!-- sidebar-widget-event-box -->
-
-							<div class="sidebar-widget-event-box">
-								<h6>Program Coordinates:</h6>
-								<p>500101</p>
-							</div><!-- sidebar-widget-event-box -->
-
-							<div class="sidebar-widget-event-box">
-								<h6>Type of Update:</h6>
-								<p><a href="#">Program</a></p>
-							</div><!-- sidebar-widget-event-box -->
-
-						</div><!-- sidebar-widget-event-meta-details -->
-					</div><!-- sidebar-widget-event-meta-box -->
-				</div><!-- sidebar -->
-			</div><!-- col-lg-4 -->
-		</div><!-- row -->
-	</div><!-- container -->
+<!-- Hero -->
+<section class="relative min-h-[340px] sm:min-h-[420px] md:min-h-[480px] flex items-end overflow-hidden mt-6 text-left">
+    <div class="absolute inset-0 z-0">
+        @if (!string.IsNullOrWhiteSpace(programme.ImageUrl))
+        {
+            <img alt="@programme.Subject" class="w-full h-full object-cover object-center" src="@Model._containerUrl@programme.ImageUrl">
+        }
+        else
+        {
+            <div class="w-full h-full bg-gradient-to-br from-primary-container to-primary"></div>
+        }
+        <div class="absolute inset-0 bg-gradient-to-t from-primary-container via-primary-container/70 to-primary-container/20"></div>
+    </div>
+    <div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-24 pb-8 sm:pb-12 md:pb-16">
+        <div class="inline-flex items-center gap-2 bg-secondary text-on-secondary px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full mb-4">
+            <span class="material-symbols-outlined text-[16px] sm:text-[18px]">category</span>
+            <span class="font-label-sm text-xs sm:text-label-sm font-semibold">@categoryName</span>
+        </div>
+        <h1 class="font-display-lg text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-white max-w-4xl leading-snug sm:leading-tight font-bold break-words" style="text-align: start;">
+            @programme.Subject
+        </h1>
+        @if (!string.IsNullOrWhiteSpace(programme.Location))
+        {
+            <p class="mt-3 inline-flex items-center gap-2 text-white/90 font-body-md text-sm sm:text-base">
+                <span class="material-symbols-outlined text-[18px]">location_on</span>
+                @programme.Location
+            </p>
+        }
+    </div>
 </section>
+
+<!-- Content -->
+<section class="py-section-gap-sm md:py-section-gap-lg text-left">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+            <!-- Main -->
+            <div class="lg:col-span-8">
+                <div class="prose prose-lg max-w-none text-on-surface-variant font-body-lg text-body-lg leading-relaxed">
+                    <p class="text-primary font-semibold">@programme.Summary</p>
+                </div>
+
+                @if (ProgramDetailsModel.ToLines(programme.Objectives).Any())
+                {
+                    <div class="mt-10 bg-surface-container-lowest rounded-xl border border-outline-variant/20 p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="material-symbols-outlined text-secondary">track_changes</span>
+                            <h2 class="text-headline-md font-headline-md text-primary font-bold">Objectives</h2>
+                        </div>
+                        <ul class="space-y-3">
+                            @foreach (var line in ProgramDetailsModel.ToLines(programme.Objectives))
+                            {
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">check_circle</span>
+                                    <span class="text-body-md font-body-md text-on-surface-variant leading-relaxed">@line</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                @if (ProgramDetailsModel.ToLines(programme.KeyOutcomes).Any())
+                {
+                    <div class="mt-6 bg-surface-container-lowest rounded-xl border border-outline-variant/20 p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="material-symbols-outlined text-secondary">verified</span>
+                            <h2 class="text-headline-md font-headline-md text-primary font-bold">Key Outcomes</h2>
+                        </div>
+                        <ul class="space-y-3">
+                            @foreach (var line in ProgramDetailsModel.ToLines(programme.KeyOutcomes))
+                            {
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">arrow_forward</span>
+                                    <span class="text-body-md font-body-md text-on-surface-variant leading-relaxed">@line</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                @if (ProgramDetailsModel.ToLines(programme.Beneficiaries).Any())
+                {
+                    <div class="mt-6 bg-surface-container-lowest rounded-xl border border-outline-variant/20 p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="material-symbols-outlined text-secondary">groups</span>
+                            <h2 class="text-headline-md font-headline-md text-primary font-bold">Beneficiaries</h2>
+                        </div>
+                        <ul class="space-y-3">
+                            @foreach (var line in ProgramDetailsModel.ToLines(programme.Beneficiaries))
+                            {
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">person</span>
+                                    <span class="text-body-md font-body-md text-on-surface-variant leading-relaxed">@line</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                @if (ProgramDetailsModel.ToLines(programme.AdditionalInfo).Any())
+                {
+                    <div class="mt-6 bg-surface-container rounded-xl border border-outline-variant/20 p-6 md:p-8">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="material-symbols-outlined text-secondary">info</span>
+                            <h2 class="text-headline-md font-headline-md text-primary font-bold">Additional Information</h2>
+                        </div>
+                        <ul class="space-y-3">
+                            @foreach (var line in ProgramDetailsModel.ToLines(programme.AdditionalInfo))
+                            {
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-secondary text-[20px] mt-0.5">chevron_right</span>
+                                    <span class="text-body-md font-body-md text-on-surface-variant leading-relaxed break-words">@Html.Raw(ProgramDetailsModel.LinkifyLine(line))</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                @if (Model.Gallery.Count > 0)
+                {
+                    <div class="mt-12">
+                        <div class="flex items-center gap-3 mb-5">
+                            <span class="material-symbols-outlined text-secondary">photo_library</span>
+                            <h2 class="text-headline-md font-headline-md text-primary font-bold">Programme Gallery</h2>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                            @foreach (var image in Model.Gallery)
+                            {
+                                <button type="button" data-lightbox="@Model._containerUrl@image.ImageUrl"
+                                        class="programme-gallery-item overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-container block text-left focus:outline-none focus:ring-2 focus:ring-secondary"
+                                        aria-label="Open programme image">
+                                    <img src="@Model._containerUrl@image.ImageUrl" alt="@programme.Subject" class="w-full h-52 object-cover" loading="lazy">
+                                </button>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="lg:col-span-4 mt-10 lg:mt-0">
+                <div class="sticky top-8 space-y-6">
+                    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 p-6">
+                        <h3 class="text-label-sm font-label-sm text-primary uppercase tracking-widest font-bold mb-4">Programme Details</h3>
+                        <dl class="space-y-4 text-body-md font-body-md">
+                            <div>
+                                <dt class="text-on-surface-variant/70 text-sm mb-1">Category</dt>
+                                <dd class="text-primary font-semibold">@categoryName</dd>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(programme.Location))
+                            {
+                                <div>
+                                    <dt class="text-on-surface-variant/70 text-sm mb-1">Location</dt>
+                                    <dd class="text-primary font-semibold">@programme.Location</dd>
+                                </div>
+                            }
+                            @if (programme.PublishDate != default)
+                            {
+                                <div>
+                                    <dt class="text-on-surface-variant/70 text-sm mb-1">Published</dt>
+                                    <dd class="text-primary font-semibold">@programme.PublishDate.ToString("dd MMM yyyy")</dd>
+                                </div>
+                            }
+                        </dl>
+                        <a href="/WhatWeDo/Programs" class="mt-6 inline-flex items-center gap-2 text-secondary font-semibold hover:gap-3 transition-all">
+                            <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                            Back to all programmes
+                        </a>
+                    </div>
+
+                    @if (Model.RelatedPrograms.Count > 0)
+                    {
+                        <div class="bg-surface-container rounded-xl border border-outline-variant/20 p-6">
+                            <h3 class="text-label-sm font-label-sm text-primary uppercase tracking-widest font-bold mb-4">Related Programmes</h3>
+                            <div class="space-y-4">
+                                @foreach (var related in Model.RelatedPrograms)
+                                {
+                                    <a asp-page="/WhatWeDo/ProgramDetails" asp-route-id="@related.NID" class="flex gap-3 group">
+                                        <div class="w-16 h-16 rounded-lg overflow-hidden bg-surface-container-high flex-shrink-0">
+                                            @if (!string.IsNullOrWhiteSpace(related.ImageUrl))
+                                            {
+                                                <img src="@Model._containerUrl@related.ImageUrl" alt="@related.Subject" class="w-full h-full object-cover" loading="lazy">
+                                            }
+                                            else
+                                            {
+                                                <div class="w-full h-full flex items-center justify-center">
+                                                    <span class="material-symbols-outlined text-primary/40">image</span>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="min-w-0">
+                                            <p class="text-sm font-semibold text-primary leading-snug group-hover:text-secondary transition-colors line-clamp-2">@related.Subject</p>
+                                            <p class="text-xs text-on-surface-variant/70 mt-1">@MyProgramCategory.GetName(related.Category)</p>
+                                        </div>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- Lightbox -->
+<div id="programmeLightbox" class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/85 p-4">
+    <button type="button" id="programmeLightboxClose" class="absolute top-5 right-5 text-white text-4xl leading-none focus:outline-none" aria-label="Close image">&times;</button>
+    <img id="programmeLightboxImage" src="" alt="Programme image" class="max-w-full max-h-[90vh] rounded-lg shadow-2xl">
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            const lightbox = document.getElementById('programmeLightbox');
+            const lightboxImage = document.getElementById('programmeLightboxImage');
+            const closeButton = document.getElementById('programmeLightboxClose');
+
+            if (!lightbox || !lightboxImage || !closeButton) return;
+
+            function openLightbox(src) {
+                lightboxImage.src = src;
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+            }
+
+            function closeLightbox() {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+                lightboxImage.src = '';
+            }
+
+            document.querySelectorAll('[data-lightbox]').forEach(function (item) {
+                item.addEventListener('click', function () {
+                    openLightbox(item.getAttribute('data-lightbox'));
+                });
+            });
+
+            closeButton.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function (event) {
+                if (event.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') closeLightbox();
+            });
+        })();
+    </script>
+}

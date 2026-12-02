@@ -54,6 +54,7 @@ namespace EFCore_Lib.Models
         public virtual DbSet<PhotoSpeak> PhotoSpeaks { get; set; } = null!;
         public virtual DbSet<Position> Positions { get; set; } = null!;
         public virtual DbSet<Program> Programs { get; set; } = null!;
+        public virtual DbSet<ProgramImage> ProgramImages { get; set; } = null!;
         public virtual DbSet<ProjectList> ProjectLists { get; set; } = null!;
         public virtual DbSet<ProjectLocation> ProjectLocations { get; set; } = null!;
         public virtual DbSet<Publication> Publications { get; set; } = null!;
@@ -745,6 +746,32 @@ namespace EFCore_Lib.Models
                 entity.Property(e => e.Tags).HasMaxLength(450);
 
                 entity.Property(e => e.Type).HasMaxLength(50);
+
+                entity.Property(e => e.Category).HasMaxLength(50);
+
+                entity.Property(e => e.Location).HasMaxLength(450);
+            });
+
+            modelBuilder.Entity<ProgramImage>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+
+                entity.HasIndex(e => e.ProgramId);
+
+                entity.Property(e => e.AddedBy).HasMaxLength(100);
+
+                entity.Property(e => e.Caption).HasMaxLength(250);
+
+                entity.Property(e => e.DateAdded).HasColumnType("datetime");
+
+                entity.Property(e => e.ImageUrl)
+                    .HasMaxLength(350)
+                    .IsRequired();
+
+                entity.HasOne<Program>()
+                    .WithMany()
+                    .HasForeignKey(e => e.ProgramId)
+                    .OnDelete(DeleteBehavior.Cascade);
             });
 
             modelBuilder.Entity<ProjectList>(entity =>
