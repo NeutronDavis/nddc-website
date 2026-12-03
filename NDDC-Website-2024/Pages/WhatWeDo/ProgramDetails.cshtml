@@ -17,31 +17,18 @@
     }
 </style>
 
-<!-- Breadcrumb -->
-<div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-8">
-    <nav class="flex flex-wrap items-center gap-2 text-label-sm font-label-sm text-on-surface-variant" aria-label="breadcrumb">
-        <a href="/WhatWeDo/Programs" class="hover:text-primary transition-colors">What We Do</a>
-        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-        <a href="/WhatWeDo/Programs" class="hover:text-primary transition-colors">Impactful Programmes</a>
-        <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-        <span class="text-primary font-semibold line-clamp-1">@programme.Subject</span>
-    </nav>
-</div>
-
 <!-- Hero -->
-<section class="relative min-h-[340px] sm:min-h-[420px] md:min-h-[480px] flex items-end overflow-hidden mt-6 text-left">
-    <div class="absolute inset-0 z-0">
-        @if (!string.IsNullOrWhiteSpace(programme.ImageUrl))
-        {
-            <img alt="@programme.Subject" class="w-full h-full object-cover object-center" src="@Model._containerUrl@programme.ImageUrl">
-        }
-        else
-        {
-            <div class="w-full h-full bg-gradient-to-br from-primary-container to-primary"></div>
-        }
-        <div class="absolute inset-0 bg-gradient-to-t from-primary-container via-primary-container/70 to-primary-container/20"></div>
-    </div>
-    <div class="relative z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter pt-24 pb-8 sm:pb-12 md:pb-16">
+<section class="relative h-[340px] sm:h-[420px] md:h-[480px] overflow-hidden mt-6 text-left bg-primary-container">
+    @if (!string.IsNullOrWhiteSpace(programme.ImageUrl))
+    {
+        <img alt="@programme.Subject" class="block w-full h-full object-cover object-center" src="@Model._containerUrl@programme.ImageUrl">
+    }
+    else
+    {
+        <div class="w-full h-full bg-gradient-to-br from-primary-container to-primary"></div>
+    }
+    <div class="absolute inset-0 bg-gradient-to-t from-primary-container via-primary-container/70 to-primary-container/20"></div>
+    <div class="absolute inset-x-0 bottom-0 z-10 w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter pb-8 sm:pb-12 md:pb-16">
         <div class="inline-flex items-center gap-2 bg-secondary text-on-secondary px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full mb-4">
             <span class="material-symbols-outlined text-[16px] sm:text-[18px]">category</span>
             <span class="font-label-sm text-xs sm:text-label-sm font-semibold">@categoryName</span>
