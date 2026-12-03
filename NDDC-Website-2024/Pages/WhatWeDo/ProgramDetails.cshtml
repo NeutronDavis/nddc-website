@@ -21,7 +21,7 @@
 <section class="relative h-[340px] sm:h-[420px] md:h-[480px] overflow-hidden mt-6 text-left bg-primary-container">
     @if (!string.IsNullOrWhiteSpace(programme.ImageUrl))
     {
-        <img alt="@programme.Subject" class="block w-full h-full object-cover object-center" src="@Model._containerUrl@programme.ImageUrl">
+        <img alt="@programme.Subject" class="block w-full h-full object-cover object-center lg:hidden" src="@Model._containerUrl@programme.ImageUrl">
     }
     else
     {
